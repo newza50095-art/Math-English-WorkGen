@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math & English WorkGen</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div id="main-header" class="top-bar non-auth-bar" style="display: none;">
+        <div class="logo-area">
+            <i class="fas fa-calculator main-icon"></i>
+            <span class="logo-text">Math & English WorkGen</span>
+        </div>
+        
+        <nav id="main-nav">
+            <a href="#" data-screen="setup" class="nav-link nav-home">หน้าแรก</a>
+            <a href="#" data-screen="setup" data-tab="math" class="nav-link nav-math">คณิตศาสตร์</a>
+            <a href="#" data-screen="setup" data-tab="english" class="nav-link nav-english">ภาษาอังกฤษ</a>
+            <a href="#" data-screen="profile" class="nav-link nav-profile">โปรไฟล์</a> 
+        </nav>
+        
+        <div class="user-area">
+            <span id="current-user-display" class="user-name"></span>
+            <button id="logout-button" class="action-button logout-button">ออกจากระบบ</button>
+        </div>
+    </div>
+    
+    <div id="login-screen" class="screen active auth-wrapper">
+        <div class="card auth-box wide-card">
+            <div class="auth-visual-area">
+                <img src="https://via.placeholder.com/200x200?text=Math+Focus" alt="Math illustration" class="auth-image">
+                <h2 class="auth-slogan">สร้างโจทย์นับพัน พัฒนาทักษะการคำนวณ</h2>
+            </div>
+            
+            <div class="auth-form-area">
+                <h1><i class="fas fa-sign-in-alt auth-icon"></i> เข้าสู่ระบบ</h1>
+                <p class="subtitle">เข้าสู่บัญชีเพื่อเริ่มสร้างแบบฝึกหัด</p>
+
+                <button class="social-btn"><i class="fab fa-google"></i> เข้าสู่ระบบด้วย Google</button>
+                <button class="social-btn"><i class="fab fa-facebook"></i> เข้าสู่ระบบด้วย Facebook</button>
+
+                <div class="divider">หรือเข้าสู่ระบบด้วยชื่อผู้ใช้</div>
+
+                <div class="input-group">
+                    <input type="text" id="login-username" placeholder="ชื่อผู้ใช้" required>
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" id="login-password" placeholder="รหัสผ่าน" required>
+                </div>
+                
+                <button id="login-button" class="action-button">ดำเนินการต่อ</button>
+                <p class="switch-link">
+                    ยังไม่มีบัญชี? <a href="#" id="show-register">สมัครสมาชิก</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="register-screen" class="screen auth-wrapper">
+        <div class="card auth-box wide-card">
+            <div class="auth-visual-area">
+                <img src="https://via.placeholder.com/200x200?text=Math+Success" alt="Math illustration" class="auth-image">
+                <h2 class="auth-slogan">เข้าร่วม Math Factory และเริ่มฝึกฝนทันที</h2>
+            </div>
+            
+            <div class="auth-form-area">
+                <h1><i class="fas fa-user-plus auth-icon"></i> สร้างบัญชีใหม่</h1>
+                <p class="subtitle">ใช้ชื่อผู้ใช้และอีเมลเพื่อสร้างบัญชี</p>
+
+                <button class="social-btn"><i class="fab fa-google"></i> สมัครด้วย Google</button>
+                <button class="social-btn"><i class="fab fa-facebook"></i> สมัครด้วย Facebook</button>
+
+                <div class="divider">หรือสมัครด้วยอีเมล</div>
+
+                <div class="input-group">
+                    <input type="text" id="reg-username" placeholder="ชื่อผู้ใช้" required>
+                </div>
+                
+                <div class="input-group">
+                    <input type="email" id="reg-email" placeholder="อีเมล" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="reg-password" placeholder="รหัสผ่าน" required>
+                </div>
+                
+                <button id="register-button" class="action-button">สมัครสมาชิก</button>
+                <p class="switch-link">
+                    มีบัญชีอยู่แล้ว? <a href="#" id="show-login">เข้าสู่ระบบ</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="setup-screen" class="screen workspace-layout">
+        <div class="workspace-content">
+            <h2 class="workspace-title">กำหนดโจทย์ตั้งต้น</h2>
+            
+            <div class="subject-tabs">
+                <button class="tab-button active" data-subject="math"><i class="fas fa-calculator"></i> คณิตศาสตร์</button>
+                <button class="tab-button" data-subject="english"><i class="fas fa-language"></i> ภาษาอังกฤษ</button>
+            </div>
+            
+            <div id="math-generator-panel" class="generator-panel active">
+                <div class="card setup-box">
+                    <p class="subtitle">ใส่ตัวเลขและเลือกการดำเนินการเพื่อสร้างโจทย์คณิตศาสตร์แบบสุ่ม</p>
+
+                    <div class="input-group">
+                        <label for="base-num1"><i class="fas fa-square-root-alt"></i> ตัวเลขเริ่มต้น 1:</label>
+                        <input type="number" id="base-num1" value="10" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="base-num2"><i class="fas fa-superscript"></i> ตัวเลขเริ่มต้น 2:</label>
+                        <input type="number" id="base-num2" value="5" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="operation-select"><i class="fas fa-equals"></i> เลือกการดำเนินการ:</label>
+                        <select id="operation-select">
+                            <option value="+">บวก (+)</option>
+                            <option value="-">ลบ (-)</option>
+                            <option value="*">คูณ (×)</option>
+                            <option value="÷">หาร (÷)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="english-generator-panel" style="display: none;">
+    <div class="input-group">
+        <label for="vocab-set-select"><i class="fas fa-book-open"></i> เลือกชุดคำศัพท์:</label>
+        <select id="vocab-set-select" required>
+            <option value="">-- เลือกชุดคำศัพท์ --</option>
+            <option value="basic_10">ชุดคำศัพท์พื้นฐาน (10 คำ)</option>
+            <option value="basic_15">ชุดคำศัพท์พื้นฐาน (15 คำ)</option>
+            <option value="basic_20">ชุดคำศัพท์พื้นฐาน (20 คำ)</option>
+            <option value="intermediate_35">ชุดคำศัพท์ระดับกลาง (35 คำ)</option>
+            </select>
+    </div>
+</div>
+
+                    <div class="input-group">
+                        <label for="num-vocab-problems"><i class="fas fa-list-ol"></i> จำนวนคำศัพท์ที่ต้องการ (สูงสุด 20):</label>
+                        <input type="number" id="num-vocab-problems" value="10" min="5" max="20" required>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="generate-button" class="action-button">
+                <i class="fas fa-magic"></i> สร้างแบบฝึกหัดคณิตศาสตร์
+            </button>
+        </div>
+    </div>
+
+    <div id="worksheet-screen" class="screen printable-area workspace-layout">
+        <div class="workspace-content">
+            <div class="worksheet-action-bar non-print">
+                <h2 class="worksheet-status">Worksheet สำเร็จ!</h2>
+                <div class="action-group">
+                    <button id="back-to-setup" class="secondary-button">
+                        <i class="fas fa-arrow-left"></i> กลับไปหน้าตั้งค่า
+                    </button>
+                    <button id="print-button" class="action-button print-btn">
+                        <i class="fas fa-print"></i> พิมพ์ใบงาน
+                    </button>
+                </div>
+            </div>
+            
+            <div id="worksheet-container">
+                </div>
+        </div>
+    </div>
+    <div id="profile-screen" class="screen workspace-layout">
+        <div class="workspace-content" style="text-align: center; padding-top: 100px;">
+            <i class="fas fa-user-circle" style="font-size: 5em; color: #ccc;"></i>
+            <h2 class="workspace-title" style="margin-top: 20px;">หน้าโปรไฟล์ผู้ใช้งาน</h2>
+            <p>ยินดีต้อนรับ, <span id="profile-user-display" style="font-weight: bold;"></span></p>
+            <p>ส่วนนี้จะแสดงรายละเอียดบัญชี การตั้งค่า และประวัติการสร้างใบงาน</p>
+            
+            <button class="secondary-button" onclick="window.showView('setup')">
+                <i class="fas fa-arrow-left"></i> กลับไปสร้างใบงาน
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
